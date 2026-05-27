@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bitácora Mateo Molina</title>
+    <style>
+        /* --- ESTILOS BASE --- */
+        html, body {
+            height: 100%;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f4f9;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+        }
+
+        /* --- HEADER Y TÍTULO NEÓN (Instrucción 1) --- */
+        header {
+            padding: 40px 20px;
+            background-color: #0d0d0d; /* Fondo oscuro para que resalte el neón */
+        }
+
+        h1 {
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin: 0;
+            /* Sombra morada neón */
+            text-shadow: 
+                0 0 5px #bc13fe,
+                0 0 10px #bc13fe,
+                0 0 20px #bc13fe,
+                0 0 40px #bc13fe;
+        }
+
+        /* --- CONTENEDOR PRINCIPAL --- */
+        main {
+            flex: 1;
+            padding: 40px 20px;
+            max-width: 900px;
+            margin: 0 auto;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        /* --- CLASE .SEMANA: TARJETA ELEGANTE (El Reto) --- */
+        .semana {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+            border-left: 8px solid #bc13fe; /* Detalle morado */
+            transition: transform 0.3s ease;
+            text-align: left;
+        }
+
+        .semana:hover {
+            transform: translateY(-5px); /* Pequeño salto al pasar el mouse */
+        }
+
+        .semana h3 {
+            margin-top: 0;
+            color: #333;
+        }
+
+        /* --- VISTA PREVIA PDF --- */
+        .pdf-container {
+            margin-top: 15px;
+            width: 100%;
+            height: 500px; /* Altura de la vista previa */
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .pdf-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* --- FOOTER Y LOGO ZOOM (Instrucción 2) --- */
+        footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 50px;
+            background-color: #000a33;
+            color: white;
+            border-top: 2px solid #bc13fe;
+        }
+
+        footer img {
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+        }
+
+        footer img:hover {
+            transform: scale(1.2); /* Efecto Zoom */
+        }
+
+        /* Responsive para celulares */
+        @media (max-width: 600px) {
+            footer {
+                flex-direction: column;
+                gap: 15px;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Bitácora de Mateo Molina</h1>
+    </header>
+
+    <main>
+        <!-- Tarjeta Elegante con PDF -->
+        <section class="semana">
+            <h3>Entrada de Bitácora - Unidad 2</h3>
+            <p>Aquí puedes ver el documento PDF con los detalles de la semana:</p>
+            
+            <div class="pdf-container">
+                <!-- IMPORTANTE: Cambia "TU_ARCHIVO_AQUI.pdf" por el nombre de tu archivo real -->
+                <iframe src="https://colegiocapouilliez.sharepoint.com/sites/11F-TECNOLOGAIIU/_layouts/15/embed.aspx?uniqueId=4478d726-8acb-4df5-a2c6-b1b71f161b69&embed={%22ha%22:%22teams%22,%22hv%22:%22assignments%22,%22hm%22:%22view%22,%22hp%22:%22electron%22,%22nb%22:true}" type="application/pdf">
+                    <p>Tu navegador no soporta vistas previas. 
+                       <a href="TU_ARCHIVO_AQUI.pdf">Descárgalo aquí.</a>
+                    </p>
+                </iframe>
+            </div>
+        </section>
+
+        <!-- Otra tarjeta de ejemplo sin PDF -->
+        <section class="semana">
+            <h3>Próximas Actividades</h3>
+            <p>Preparación para la evaluación de la tercera unidad y diseño responsivo.</p>
+        </section>
+    </main>
+
+    <footer>
+        <span>@Mateo3428 - 2024</span>
+        <img src="https://www.capouilliez.edu.gt/assets/img/logo.png" alt="Logo Colegio" height="50">
+    </footer>
+    
+</body>
+</html>

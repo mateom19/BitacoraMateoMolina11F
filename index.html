@@ -11,6 +11,7 @@
             margin: 0;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background-color: #f4f4f9;
+            scroll-behavior: smooth;
         }
 
         body {
@@ -19,10 +20,10 @@
             text-align: center;
         }
 
-        /* --- HEADER Y TÍTULO NEÓN (Instrucción 1) --- */
+        /* --- HEADER Y TÍTULO NEÓN --- */
         header {
             padding: 40px 20px;
-            background-color: #0d0d0d; /* Fondo oscuro para que resalte el neón */
+            background-color: #0d0d0d;
         }
 
         h1 {
@@ -30,7 +31,6 @@
             text-transform: uppercase;
             letter-spacing: 2px;
             margin: 0;
-            /* Sombra morada neón */
             text-shadow: 
                 0 0 5px #bc13fe,
                 0 0 10px #bc13fe,
@@ -48,20 +48,31 @@
             box-sizing: border-box;
         }
 
-        /* --- CLASE .SEMANA: TARJETA ELEGANTE (El Reto) --- */
+        /* --- CLASE .SEMANA: TARJETA ELEGANTE --- */
         .semana {
             background: white;
             border-radius: 15px;
             padding: 25px;
             margin-bottom: 30px;
             box-shadow: 0 10px 20px rgba(0,0,0,0.08);
-            border-left: 8px solid #bc13fe; /* Detalle morado */
-            transition: transform 0.3s ease;
+            border-left: 8px solid #bc13fe;
             text-align: left;
+            
+            /* Animación de entrada inicial para JavaScript */
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        /* Clase que activa la animación cuando entra en pantalla (JS) */
+        .semana.visible {
+            opacity: 1;
+            transform: translateY(0);
         }
 
         .semana:hover {
-            transform: translateY(-5px); /* Pequeño salto al pasar el mouse */
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(188, 19, 254, 0.15);
         }
 
         .semana h3 {
@@ -73,7 +84,7 @@
         .pdf-container {
             margin-top: 15px;
             width: 100%;
-            height: 500px; /* Altura de la vista previa */
+            height: 500px;
             border: 1px solid #ddd;
             border-radius: 8px;
             overflow: hidden;
@@ -85,7 +96,37 @@
             border: none;
         }
 
-        /* --- FOOTER Y LOGO ZOOM (Instrucción 2) --- */
+        /* --- CONTENEDOR DE IMÁGENES ANIMADAS --- */
+        .image-container {
+            margin-top: 15px;
+            width: 100%;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #ddd;
+            background-color: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 1000px; /* Para efecto 3D */
+        }
+
+        .image-container img {
+            width: 100%;
+            height: auto;
+            max-height: 450px;
+            object-fit: cover;
+            /* Transición suave para CSS y efecto dinámico de JavaScript */
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), filter 0.4s ease;
+            filter: brightness(0.9);
+        }
+
+        /* Efecto Hover Avanzado en CSS */
+        .image-container:hover img {
+            transform: scale(1.08) rotate(1deg);
+            filter: brightness(1.05);
+        }
+
+        /* --- FOOTER Y LOGO ZOOM --- */
         footer {
             display: flex;
             justify-content: space-between;
@@ -102,7 +143,7 @@
         }
 
         footer img:hover {
-            transform: scale(1.2); /* Efecto Zoom */
+            transform: scale(1.2);
         }
 
         /* Responsive para celulares */
@@ -122,25 +163,62 @@
     </header>
 
     <main>
-        <!-- Tarjeta Elegante con PDF -->
         <section class="semana">
-            <h3>Entrada de Bitácora - Unidad 2</h3>
-            <p>Aquí puedes ver el documento PDF con los detalles de la semana:</p>
-            
+            <h3>Entrada de Bitácora - Semana 1</h3>
+            <p>Documento PDF con los detalles y reportes iniciales:</p>
             <div class="pdf-container">
-                <!-- IMPORTANTE: Cambia "TU_ARCHIVO_AQUI.pdf" por el nombre de tu archivo real -->
                 <iframe src="https://colegiocapouilliez.sharepoint.com/sites/11F-TECNOLOGAIIU/_layouts/15/embed.aspx?uniqueId=4478d726-8acb-4df5-a2c6-b1b71f161b69&embed={%22ha%22:%22teams%22,%22hv%22:%22assignments%22,%22hm%22:%22view%22,%22hp%22:%22electron%22,%22nb%22:true}" type="application/pdf">
-                    <p>Tu navegador no soporta vistas previas. 
-                       <a href="TU_ARCHIVO_AQUI.pdf">Descárgalo aquí.</a>
-                    </p>
+                    <p>Tu navegador no soporta vistas previas. <a href="#">Descárgalo aquí.</a></p>
                 </iframe>
             </div>
         </section>
 
-        <!-- Otra tarjeta de ejemplo sin PDF -->
         <section class="semana">
-            <h3>Próximas Actividades</h3>
-            <p>Preparación para la evaluación de la tercera unidad y diseño responsivo.</p>
+            <h3>Entrada de Bitácora - Semana 2</h3>
+            <p>Evidencia fotográfica y desarrollo del proyecto web:</p>
+            <div class="image-container">
+                <img src="https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?auto=format&fit=crop&w=800&q=80" alt="Evidencia Semana 2">
+            </div>
+        </section>
+
+        <section class="semana">
+            <h3>Entrada de Bitácora - Semana 3</h3>
+            <p>Implementación de estructuras de diseño y maquetación:</p>
+            <div class="image-container">
+                <img src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=800&q=80" alt="Evidencia Semana 3">
+            </div>
+        </section>
+
+        <section class="semana">
+            <h3>Entrada de Bitácora - Semana 4</h3>
+            <p>Pruebas de diseño responsivo y adaptabilidad:</p>
+            <div class="image-container">
+                <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80" alt="Evidencia Semana 4">
+            </div>
+        </section>
+
+        <section class="semana">
+            <h3>Entrada de Bitácora - Semana 5</h3>
+            <p>Integración de estilos avanzados y efectos visuales:</p>
+            <div class="image-container">
+                <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80" alt="Evidencia Semana 5">
+            </div>
+        </section>
+
+        <section class="semana">
+            <h3>Entrada de Bitácora - Semana 6</h3>
+            <p>Optimización de código y depuración de errores:</p>
+            <div class="image-container">
+                <img src="https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=800&q=80" alt="Evidencia Semana 6">
+            </div>
+        </section>
+
+        <section class="semana">
+            <h3>Entrada de Bitácora - Semana 7</h3>
+            <p>Resultados finales y presentación del proyecto:</p>
+            <div class="image-container">
+                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80" alt="Evidencia Semana 7">
+            </div>
         </section>
     </main>
 
@@ -148,6 +226,51 @@
         <span>@Mateo3428 - 2024</span>
         <img src="https://www.capouilliez.edu.gt/assets/img/logo.png" alt="Logo Colegio" height="50">
     </footer>
-    
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            // 1. Animación tipo "Scroll Reveal" para que las tarjetas aparezcan con efecto suave al bajar
+            const semanas = document.querySelectorAll('.semana');
+
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15 // Se activa cuando el 15% de la tarjeta es visible
+            };
+
+            const observer = new IntersectionObserver(function(entries, observer) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+
+            semanas.forEach(semana => {
+                observer.observe(semana);
+            });
+
+            // 2. Efecto de seguimiento interactivo en las imágenes con JavaScript (Efecto Parallax / Movimiento con el Mouse)
+            const imageContainers = document.querySelectorAll('.image-container');
+
+            imageContainers.forEach(container => {
+                const img = container.querySelector('img');
+
+                container.addEventListener('mousemove', (e) => {
+                    const rect = container.getBoundingClientRect();
+                    const x = e.clientX - rect.left - rect.width / 2; // Posición X del mouse relativa al centro
+                    const y = e.clientY - rect.top - rect.height / 2; // Posición Y del mouse relativa al centro
+
+                    // Mueve ligeramente la imagen en dirección contraria al mouse para dar profundidad 3D
+                    img.style.transform = `scale(1.1) translate(${x * 0.03}px, ${y * 0.03}px) rotate(1deg)`;
+                });
+
+                container.addEventListener('mouseleave', () => {
+                    // Restablece la posición original cuando el mouse sale
+                    img.style.transform = 'scale(1) translate(0px, 0px) rotate(0deg)';
+                });
+            });
+        });
+    </script>
 </body>
 </html>
